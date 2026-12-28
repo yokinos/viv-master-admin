@@ -398,7 +398,194 @@
   },
   "placeholder": {
     "title": "Page not wired yet",
-    "description": "This phase covers login, menus, staff, and roles. This menu will be connected later."
+    "description": "This menu will be connected later."
+  },
+  "admin": {
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "saveSuccess": "Saved",
+    "deleteSuccess": "Deleted",
+    "deleteConfirm": "Delete this record?",
+    "search": "Search",
+    "back": "Back to list",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "clientApp": {
+    "title": "Apps",
+    "description": "Manage client apps, plus menus, package versions, and content for each app.",
+    "search": "Search by name or AppKey",
+    "create": "New app",
+    "manage": "Manage",
+    "secretTitle": "Save the app secret now",
+    "secretHint": "The secret is returned only once when the app is created.",
+    "columns": {
+      "name": "Name",
+      "appKey": "AppKey",
+      "platform": "Platform",
+      "stack": "Stack",
+      "source": "Source",
+      "status": "Status"
+    },
+    "form": {
+      "name": "App name",
+      "appKey": "AppKey",
+      "platform": "Platform",
+      "stack": "Stack",
+      "source": "Source",
+      "status": "Status",
+      "packageName": "Package name",
+      "bundleId": "Bundle Id",
+      "remark": "Remark"
+    },
+    "tabs": {
+      "menu": "Menus",
+      "version": "Package versions",
+      "setting": "Settings",
+      "notice": "Notices",
+      "carousel": "Carousels",
+      "article": "Articles"
+    },
+    "menu": {
+      "search": "Search by menu title",
+      "create": "New menu",
+      "parent": "Parent",
+      "root": "Root",
+      "title": "Title",
+      "code": "Menu code",
+      "type": "Type",
+      "directory": "Directory",
+      "page": "Page",
+      "icon": "Icon",
+      "sort": "Sort",
+      "visible": "Visible",
+      "route": "Route config",
+      "description": "Remark",
+      "status": "Status",
+      "subPages": "Sub pages",
+      "actions": "Actions",
+      "createSubPage": "New sub page",
+      "createAction": "New action",
+      "actionName": "Action name",
+      "actionCode": "Action code",
+      "hasChildren": "Delete child menus first"
+    },
+    "version": {
+      "search": "Search by version",
+      "create": "New version",
+      "version": "Display version",
+      "versionCode": "Version code",
+      "updateType": "Update type",
+      "optional": "Optional",
+      "force": "Forced",
+      "downloadUrl": "Download URL",
+      "updateRemark": "Release notes",
+      "draft": "Draft",
+      "gray": "Gray",
+      "full": "Full",
+      "offline": "Offline"
+    },
+    "setting": {
+      "search": "Search by name or key",
+      "create": "New setting",
+      "name": "Name",
+      "key": "Config key",
+      "value": "Config value",
+      "groupId": "Group Id",
+      "remark": "Remark"
+    },
+    "notice": {
+      "search": "Search by title",
+      "create": "New notice",
+      "title": "Title",
+      "content": "Content",
+      "coverUrl": "Cover URL",
+      "bindType": "Visibility",
+      "global": "Global",
+      "org": "Organizations",
+      "tenant": "Tenants",
+      "bindIds": "Bound Ids",
+      "popup": "Popup",
+      "top": "Pinned",
+      "start": "Starts at",
+      "end": "Ends at"
+    },
+    "carousel": {
+      "search": "Search by title",
+      "create": "New carousel",
+      "title": "Title",
+      "imageUrl": "Image URL",
+      "position": "Position",
+      "jumpId": "Jump target",
+      "sort": "Sort",
+      "start": "Starts at",
+      "end": "Ends at",
+      "remark": "Remark"
+    },
+    "article": {
+      "search": "Search by title",
+      "create": "New article",
+      "title": "Title",
+      "content": "Content",
+      "appIds": "Mounted app Ids",
+      "remark": "Remark"
+    }
+  },
+  "org": {
+    "title": "Organizations",
+    "description": "Manage platform organizations, app ceilings, and sellable versions.",
+    "search": "Search by name or code",
+    "create": "New organization",
+    "ceiling": "App ceiling",
+    "sellRights": "Sell rights",
+    "columns": {
+      "name": "Name",
+      "code": "Code",
+      "parent": "Parent",
+      "level": "Level",
+      "type": "Type",
+      "status": "Status"
+    },
+    "form": {
+      "name": "Organization name",
+      "code": "Organization code",
+      "codeHint": "The code cannot be changed after it is issued",
+      "parent": "Parent",
+      "root": "Platform",
+      "logo": "Logo",
+      "type": "Type",
+      "viv": "First-party",
+      "oem": "OEM",
+      "remark": "Remark",
+      "status": "Status"
+    },
+    "points": "Granted points",
+    "usedPoints": "Used points"
+  },
+  "sellVersion": {
+    "title": "Versions",
+    "description": "Manage sellable platform versions and the apps they include.",
+    "search": "Search by name or code",
+    "create": "New version",
+    "grants": "Bound apps",
+    "columns": {
+      "name": "Name",
+      "code": "Code",
+      "price": "Price (cents)",
+      "validDays": "Valid days",
+      "appCount": "Apps",
+      "status": "Status"
+    },
+    "form": {
+      "name": "Version name",
+      "code": "Version code",
+      "codeHint": "The code cannot be changed after it is issued",
+      "price": "Suggested price in cents",
+      "validDays": "Valid days, 0 means permanent",
+      "description": "Description",
+      "remark": "Remark",
+      "status": "Status"
+    }
   },
   "apps": {
     "title": "Apps",

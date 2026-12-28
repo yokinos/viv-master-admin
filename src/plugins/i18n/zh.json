@@ -398,7 +398,194 @@
   },
   "placeholder": {
     "title": "页面尚未接入",
-    "description": "这一期先完成登录、菜单和员工角色。该菜单对应的业务页会在后续接入。"
+    "description": "该菜单对应的业务页会在后续接入。"
+  },
+  "admin": {
+    "enabled": "启用",
+    "disabled": "停用",
+    "saveSuccess": "已保存",
+    "deleteSuccess": "已删除",
+    "deleteConfirm": "确认删除这条记录？",
+    "search": "搜索",
+    "back": "返回列表",
+    "yes": "是",
+    "no": "否"
+  },
+  "clientApp": {
+    "title": "App 列表",
+    "description": "维护客户端应用，以及每个应用下的菜单、版本和内容。",
+    "search": "按名称或 AppKey 搜索",
+    "create": "新建应用",
+    "manage": "管理",
+    "secretTitle": "请立即保存应用密钥",
+    "secretHint": "密钥只在新增时返回一次，关闭后无法再查看。",
+    "columns": {
+      "name": "名称",
+      "appKey": "AppKey",
+      "platform": "平台",
+      "stack": "技术栈",
+      "source": "来源",
+      "status": "状态"
+    },
+    "form": {
+      "name": "应用名称",
+      "appKey": "AppKey",
+      "platform": "平台",
+      "stack": "技术栈",
+      "source": "来源",
+      "status": "状态",
+      "packageName": "包名",
+      "bundleId": "Bundle Id",
+      "remark": "备注"
+    },
+    "tabs": {
+      "menu": "菜单",
+      "version": "安装包版本",
+      "setting": "配置",
+      "notice": "公告",
+      "carousel": "轮播",
+      "article": "文章"
+    },
+    "menu": {
+      "search": "按菜单名称搜索",
+      "create": "新建菜单",
+      "parent": "上级菜单",
+      "root": "顶级",
+      "title": "名称",
+      "code": "菜单编码",
+      "type": "类型",
+      "directory": "目录",
+      "page": "页面",
+      "icon": "图标",
+      "sort": "排序",
+      "visible": "显示",
+      "route": "路由配置",
+      "description": "备注",
+      "status": "状态",
+      "subPages": "子页面",
+      "actions": "动作",
+      "createSubPage": "新建子页面",
+      "createAction": "新建动作",
+      "actionName": "动作名称",
+      "actionCode": "动作编码",
+      "hasChildren": "请先删除下级菜单"
+    },
+    "version": {
+      "search": "按版本号搜索",
+      "create": "新建版本",
+      "version": "展示版本号",
+      "versionCode": "数字版本号",
+      "updateType": "更新类型",
+      "optional": "可选更新",
+      "force": "强制更新",
+      "downloadUrl": "下载地址",
+      "updateRemark": "更新说明",
+      "draft": "草稿",
+      "gray": "灰度",
+      "full": "全量",
+      "offline": "下线"
+    },
+    "setting": {
+      "search": "按名称或配置键搜索",
+      "create": "新建配置",
+      "name": "名称",
+      "key": "配置键",
+      "value": "配置值",
+      "groupId": "分组 Id",
+      "remark": "说明"
+    },
+    "notice": {
+      "search": "按标题搜索",
+      "create": "新建公告",
+      "title": "标题",
+      "content": "内容",
+      "coverUrl": "封面",
+      "bindType": "可见范围",
+      "global": "全局",
+      "org": "指定组织",
+      "tenant": "指定租户",
+      "bindIds": "绑定 Id",
+      "popup": "弹窗",
+      "top": "置顶",
+      "start": "生效时间",
+      "end": "失效时间"
+    },
+    "carousel": {
+      "search": "按标题搜索",
+      "create": "新建轮播",
+      "title": "标题",
+      "imageUrl": "图片地址",
+      "position": "位置",
+      "jumpId": "跳转目标",
+      "sort": "排序",
+      "start": "生效时间",
+      "end": "失效时间",
+      "remark": "备注"
+    },
+    "article": {
+      "search": "按标题搜索",
+      "create": "新建文章",
+      "title": "标题",
+      "content": "内容",
+      "appIds": "挂载应用 Id",
+      "remark": "备注"
+    }
+  },
+  "org": {
+    "title": "组织管理",
+    "description": "维护平台组织、应用上限和可售版本。",
+    "search": "按名称或编码搜索",
+    "create": "新建组织",
+    "ceiling": "应用上限",
+    "sellRights": "可售版本",
+    "columns": {
+      "name": "名称",
+      "code": "编码",
+      "parent": "上级",
+      "level": "层级",
+      "type": "类型",
+      "status": "状态"
+    },
+    "form": {
+      "name": "组织名称",
+      "code": "组织编码",
+      "codeHint": "编码发出后不可改",
+      "parent": "上级组织",
+      "root": "平台",
+      "logo": "Logo",
+      "type": "类型",
+      "viv": "自有组织",
+      "oem": "OEM 组织",
+      "remark": "备注",
+      "status": "状态"
+    },
+    "points": "授权点数",
+    "usedPoints": "已用点数"
+  },
+  "sellVersion": {
+    "title": "版本管理",
+    "description": "维护平台售卖版本及其绑定的应用权限。",
+    "search": "按名称或编码搜索",
+    "create": "新建版本",
+    "grants": "绑定应用",
+    "columns": {
+      "name": "名称",
+      "code": "编码",
+      "price": "价格（分）",
+      "validDays": "有效天数",
+      "appCount": "已绑应用",
+      "status": "状态"
+    },
+    "form": {
+      "name": "版本名称",
+      "code": "版本编码",
+      "codeHint": "编码发出后不可改",
+      "price": "建议零售价（分）",
+      "validDays": "有效天数，0 表示永久",
+      "description": "介绍",
+      "remark": "备注",
+      "status": "状态"
+    }
   },
   "apps": {
     "title": "应用集成",
