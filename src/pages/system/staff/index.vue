@@ -2,7 +2,7 @@
 import type { PaginationState, Updater } from '@tanstack/vue-table'
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
-import { computed, h, reactive, shallowRef, watch } from 'vue'
+import { computed, h, reactive, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { toast } from 'vue-sonner'
 
@@ -11,12 +11,14 @@ import type { RoleListItem, StaffListItem } from '@/services/api/viv.user.api'
 
 import { DataTable } from '@/components/data-table'
 import { BasicPage } from '@/components/global-layout'
+import ListSearchBar from '@/components/list-search-bar.vue'
 import { Modal, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '@/components/prop-ui/modal'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { useListSearch } from '@/composables/use-list-search'
 import { usePermission } from '@/composables/use-permission'
 import {
   getRoleGrantsApi,
@@ -34,10 +36,20 @@ const { can } = usePermission()
 const queryClient = useQueryClient()
 
 const tab = shallowRef('staff')
-const staffKeyword = shallowRef('')
-const roleKeyword = shallowRef('')
 const staffPagination = shallowRef<PaginationState>({ pageIndex: 0, pageSize: 10 })
 const rolePagination = shallowRef<PaginationState>({ pageIndex: 0, pageSize: 10 })
+const {
+  keywordInput: staffKeywordInput,
+  keyword: staffKeyword,
+  search: searchStaff,
+  reset: resetStaff,
+} = useListSearch(staffPagination)
+const {
+  keywordInput: roleKeywordInput,
+  keyword: roleKeyword,
+  search: searchRole,
+  reset: resetRole,
+} = useListSearch(rolePagination)
 
 const staffQuery = useQuery({
   queryKey: computed(() => ['staff-page', staffPagination.value, staffKeyword.value]),
@@ -244,13 +256,6 @@ const saveGrantsMutation = useMutation({
   },
 })
 
-watch(staffKeyword, () => {
-  staffPagination.value = { ...staffPagination.value, pageIndex: 0 }
-})
-watch(roleKeyword, () => {
-  rolePagination.value = { ...rolePagination.value, pageIndex: 0 }
-})
-
 const staffColumns = computed<DataTableColumnDef<StaffListItem>[]>(() => [
   { accessorKey: 'name', header: t('staff.columns.name') },
   { accessorKey: 'nickName', header: t('staff.columns.nickName') },
@@ -320,8 +325,13 @@ const roleColumns = computed<DataTableColumnDef<RoleListItem>[]>(() => [
       </TabsList>
 
       <TabsContent value="staff" class="space-y-4">
-        <div class="flex items-center gap-2">
-          <Input v-model="staffKeyword" :placeholder="t('staff.searchStaff')" class="max-w-sm" />
+        <div class="flex items-center justify-between gap-2">
+          <ListSearchBar
+            v-model="staffKeywordInput"
+            :placeholder="t('staff.searchStaff')"
+            @search="searchStaff"
+            @reset="resetStaff"
+          />
           <Button v-if="can('user:add')" @click="openCreateStaff">
             {{ t('staff.createStaff') }}
           </Button>
@@ -343,8 +353,13 @@ const roleColumns = computed<DataTableColumnDef<RoleListItem>[]>(() => [
       </TabsContent>
 
       <TabsContent value="roles" class="space-y-4">
-        <div class="flex items-center gap-2">
-          <Input v-model="roleKeyword" :placeholder="t('staff.searchRole')" class="max-w-sm" />
+        <div class="flex items-center justify-between gap-2">
+          <ListSearchBar
+            v-model="roleKeywordInput"
+            :placeholder="t('staff.searchRole')"
+            @search="searchRole"
+            @reset="resetRole"
+          />
           <Button v-if="can('user:role')" @click="openCreateRole">
             {{ t('staff.createRole') }}
           </Button>

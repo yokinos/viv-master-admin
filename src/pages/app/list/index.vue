@@ -2,7 +2,7 @@
 import type { PaginationState, Updater } from '@tanstack/vue-table'
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
-import { computed, h, reactive, shallowRef, watch } from 'vue'
+import { computed, h, reactive, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
@@ -12,12 +12,14 @@ import type { ClientAppListItem } from '@/services/api/viv.app.api'
 
 import { DataTable } from '@/components/data-table'
 import { BasicPage } from '@/components/global-layout'
+import ListSearchBar from '@/components/list-search-bar.vue'
 import { Modal, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '@/components/prop-ui/modal'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
+import { useListSearch } from '@/composables/use-list-search'
 import { usePermission } from '@/composables/use-permission'
 import { getAppPageApi, saveAppApi } from '@/services/api/viv.app.api'
 
@@ -29,8 +31,8 @@ const route = useRoute()
 const router = useRouter()
 const queryClient = useQueryClient()
 
-const keyword = shallowRef('')
 const pagination = shallowRef<PaginationState>({ pageIndex: 0, pageSize: 10 })
+const { keywordInput, keyword, search, reset } = useListSearch(pagination)
 const dialogOpen = shallowRef(false)
 const secretDialogOpen = shallowRef(false)
 const createdSecret = shallowRef('')
@@ -162,10 +164,6 @@ const saveMutation = useMutation({
   },
 })
 
-watch(keyword, () => {
-  pagination.value = { ...pagination.value, pageIndex: 0 }
-})
-
 const columns = computed<DataTableColumnDef<ClientAppListItem>[]>(() => [
   { accessorKey: 'name', header: t('clientApp.columns.name') },
   { accessorKey: 'appKey', header: t('clientApp.columns.appKey') },
@@ -212,8 +210,13 @@ const columns = computed<DataTableColumnDef<ClientAppListItem>[]>(() => [
     sticky
   >
     <div class="space-y-4">
-      <div class="flex items-center gap-2">
-        <Input v-model="keyword" :placeholder="t('clientApp.search')" class="max-w-sm" />
+      <div class="flex items-center justify-between gap-2">
+        <ListSearchBar
+          v-model="keywordInput"
+          :placeholder="t('clientApp.search')"
+          @search="search"
+          @reset="reset"
+        />
         <Button v-if="can('app:add')" @click="openCreate">
           {{ t('clientApp.create') }}
         </Button>

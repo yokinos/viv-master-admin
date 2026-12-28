@@ -362,8 +362,8 @@
       "staff": "员工",
       "roles": "角色"
     },
-    "searchStaff": "按登录名、昵称或手机号搜索",
-    "searchRole": "按角色名称或编码搜索",
+    "searchStaff": "登录名",
+    "searchRole": "名称",
     "createStaff": "新建员工",
     "createRole": "新建角色",
     "assignRoles": "分配角色",
@@ -414,7 +414,7 @@
   "clientApp": {
     "title": "App 列表",
     "description": "维护客户端应用，以及每个应用下的菜单、版本和内容。",
-    "search": "按名称或 AppKey 搜索",
+    "search": "名称",
     "create": "新建应用",
     "manage": "管理",
     "secretTitle": "请立即保存应用密钥",
@@ -447,7 +447,7 @@
       "article": "文章"
     },
     "menu": {
-      "search": "按菜单名称搜索",
+      "search": "名称",
       "create": "新建菜单",
       "parent": "上级菜单",
       "root": "顶级",
@@ -471,7 +471,7 @@
       "hasChildren": "请先删除下级菜单"
     },
     "version": {
-      "search": "按版本号搜索",
+      "search": "版本号",
       "create": "新建版本",
       "version": "展示版本号",
       "versionCode": "数字版本号",
@@ -486,7 +486,7 @@
       "offline": "下线"
     },
     "setting": {
-      "search": "按名称或配置键搜索",
+      "search": "名称",
       "create": "新建配置",
       "name": "名称",
       "key": "配置键",
@@ -495,7 +495,7 @@
       "remark": "说明"
     },
     "notice": {
-      "search": "按标题搜索",
+      "search": "标题",
       "create": "新建公告",
       "title": "标题",
       "content": "内容",
@@ -511,7 +511,7 @@
       "end": "失效时间"
     },
     "carousel": {
-      "search": "按标题搜索",
+      "search": "标题",
       "create": "新建轮播",
       "title": "标题",
       "imageUrl": "图片地址",
@@ -523,7 +523,7 @@
       "remark": "备注"
     },
     "article": {
-      "search": "按标题搜索",
+      "search": "标题",
       "create": "新建文章",
       "title": "标题",
       "content": "内容",
@@ -534,7 +534,7 @@
   "org": {
     "title": "组织管理",
     "description": "维护平台组织、应用上限和可售版本。",
-    "search": "按名称或编码搜索",
+    "search": "名称",
     "create": "新建组织",
     "ceiling": "应用上限",
     "sellRights": "可售版本",
@@ -565,7 +565,7 @@
   "sellVersion": {
     "title": "版本管理",
     "description": "维护平台售卖版本及其绑定的应用权限。",
-    "search": "按名称或编码搜索",
+    "search": "名称",
     "create": "新建版本",
     "grants": "绑定应用",
     "columns": {

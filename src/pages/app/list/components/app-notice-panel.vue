@@ -2,7 +2,7 @@
 import type { PaginationState, Updater } from '@tanstack/vue-table'
 
 import { useQuery, useQueryClient } from '@tanstack/vue-query'
-import { computed, h, shallowRef, watch } from 'vue'
+import { computed, h, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { toast } from 'vue-sonner'
 
@@ -10,8 +10,9 @@ import type { DataTableColumnDef } from '@/components/data-table'
 import type { AppNoticeListItem } from '@/services/api/viv.app-content.api'
 
 import { DataTable } from '@/components/data-table'
+import ListSearchBar from '@/components/list-search-bar.vue'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
+import { useListSearch } from '@/composables/use-list-search'
 import { deleteNoticeApi, getNoticePageApi } from '@/services/api/viv.app-content.api'
 import { toastAdminError } from '@/utils/admin'
 
@@ -21,8 +22,8 @@ const props = defineProps<{ appId: string }>()
 
 const { t } = useI18n()
 const queryClient = useQueryClient()
-const keyword = shallowRef('')
 const pagination = shallowRef<PaginationState>({ pageIndex: 0, pageSize: 10 })
+const { keywordInput, keyword, search, reset } = useListSearch(pagination)
 const formOpen = shallowRef(false)
 const editing = shallowRef<AppNoticeListItem | null>(null)
 
@@ -68,10 +69,6 @@ async function removeNotice(row: AppNoticeListItem) {
   }
 }
 
-watch(keyword, () => {
-  pagination.value = { ...pagination.value, pageIndex: 0 }
-})
-
 const columns = computed<DataTableColumnDef<AppNoticeListItem>[]>(() => [
   { accessorKey: 'title', header: t('clientApp.notice.title') },
   {
@@ -97,8 +94,13 @@ const columns = computed<DataTableColumnDef<AppNoticeListItem>[]>(() => [
 
 <template>
   <div class="space-y-4">
-    <div class="flex items-center gap-2">
-      <Input v-model="keyword" :placeholder="t('clientApp.notice.search')" class="max-w-sm" />
+    <div class="flex items-center justify-between gap-2">
+      <ListSearchBar
+        v-model="keywordInput"
+        :placeholder="t('clientApp.notice.search')"
+        @search="search"
+        @reset="reset"
+      />
       <Button @click="openCreate">
         {{ t('clientApp.notice.create') }}
       </Button>

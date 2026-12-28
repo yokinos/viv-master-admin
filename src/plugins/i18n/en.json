@@ -362,8 +362,8 @@
       "staff": "Staff",
       "roles": "Roles"
     },
-    "searchStaff": "Search by name, nickname, or phone",
-    "searchRole": "Search by role name or code",
+    "searchStaff": "Username",
+    "searchRole": "Name",
     "createStaff": "New staff",
     "createRole": "New role",
     "assignRoles": "Assign roles",
@@ -414,7 +414,7 @@
   "clientApp": {
     "title": "Apps",
     "description": "Manage client apps, plus menus, package versions, and content for each app.",
-    "search": "Search by name or AppKey",
+    "search": "Name",
     "create": "New app",
     "manage": "Manage",
     "secretTitle": "Save the app secret now",
@@ -447,7 +447,7 @@
       "article": "Articles"
     },
     "menu": {
-      "search": "Search by menu title",
+      "search": "Name",
       "create": "New menu",
       "parent": "Parent",
       "root": "Root",
@@ -471,7 +471,7 @@
       "hasChildren": "Delete child menus first"
     },
     "version": {
-      "search": "Search by version",
+      "search": "Version",
       "create": "New version",
       "version": "Display version",
       "versionCode": "Version code",
@@ -486,7 +486,7 @@
       "offline": "Offline"
     },
     "setting": {
-      "search": "Search by name or key",
+      "search": "Name",
       "create": "New setting",
       "name": "Name",
       "key": "Config key",
@@ -495,7 +495,7 @@
       "remark": "Remark"
     },
     "notice": {
-      "search": "Search by title",
+      "search": "Title",
       "create": "New notice",
       "title": "Title",
       "content": "Content",
@@ -511,7 +511,7 @@
       "end": "Ends at"
     },
     "carousel": {
-      "search": "Search by title",
+      "search": "Title",
       "create": "New carousel",
       "title": "Title",
       "imageUrl": "Image URL",
@@ -523,7 +523,7 @@
       "remark": "Remark"
     },
     "article": {
-      "search": "Search by title",
+      "search": "Title",
       "create": "New article",
       "title": "Title",
       "content": "Content",
@@ -534,7 +534,7 @@
   "org": {
     "title": "Organizations",
     "description": "Manage platform organizations, app ceilings, and sellable versions.",
-    "search": "Search by name or code",
+    "search": "Name",
     "create": "New organization",
     "ceiling": "App ceiling",
     "sellRights": "Sell rights",
@@ -565,7 +565,7 @@
   "sellVersion": {
     "title": "Versions",
     "description": "Manage sellable platform versions and the apps they include.",
-    "search": "Search by name or code",
+    "search": "Name",
     "create": "New version",
     "grants": "Bound apps",
     "columns": {

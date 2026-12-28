@@ -10,8 +10,9 @@ import type { DataTableColumnDef } from '@/components/data-table'
 import type { AppMenuRow } from '@/services/api/viv.app.api'
 
 import { DataTable } from '@/components/data-table'
+import ListSearchBar from '@/components/list-search-bar.vue'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
+import { useListSearch } from '@/composables/use-list-search'
 import { deleteMenuApi, getMenuPageApi } from '@/services/api/viv.app.api'
 import { toastAdminError } from '@/utils/admin'
 
@@ -22,8 +23,8 @@ const props = defineProps<{ appId: string }>()
 
 const { t } = useI18n()
 const queryClient = useQueryClient()
-const keyword = shallowRef('')
 const pagination = shallowRef<PaginationState>({ pageIndex: 0, pageSize: 10 })
+const { keywordInput, keyword, search, reset } = useListSearch(pagination)
 const formOpen = shallowRef(false)
 const childrenOpen = shallowRef(false)
 const editingMenu = shallowRef<AppMenuRow | null>(null)
@@ -81,10 +82,6 @@ async function removeMenu(row: AppMenuRow) {
   }
 }
 
-watch(keyword, () => {
-  pagination.value = { ...pagination.value, pageIndex: 0 }
-})
-
 watch(rows, (items) => {
   if (!childrenMenu.value)
     return
@@ -122,8 +119,13 @@ const columns = computed<DataTableColumnDef<AppMenuRow>[]>(() => [
 
 <template>
   <div class="space-y-4">
-    <div class="flex items-center gap-2">
-      <Input v-model="keyword" :placeholder="t('clientApp.menu.search')" class="max-w-sm" />
+    <div class="flex items-center justify-between gap-2">
+      <ListSearchBar
+        v-model="keywordInput"
+        :placeholder="t('clientApp.menu.search')"
+        @search="search"
+        @reset="reset"
+      />
       <Button @click="openCreate">
         {{ t('clientApp.menu.create') }}
       </Button>

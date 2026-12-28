@@ -2,7 +2,7 @@
 import type { PaginationState, Updater } from '@tanstack/vue-table'
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
-import { computed, h, reactive, shallowRef, watch } from 'vue'
+import { computed, h, reactive, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { toast } from 'vue-sonner'
 
@@ -12,6 +12,7 @@ import type { VersionListItem } from '@/services/api/viv.version.api'
 
 import { DataTable } from '@/components/data-table'
 import { BasicPage } from '@/components/global-layout'
+import ListSearchBar from '@/components/list-search-bar.vue'
 import { Modal, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '@/components/prop-ui/modal'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -19,6 +20,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
+import { useListSearch } from '@/composables/use-list-search'
 import { usePermission } from '@/composables/use-permission'
 import { getAppPageApi, getAppPermissionsApi } from '@/services/api/viv.app.api'
 import { getVersionPageApi, saveVersionApi } from '@/services/api/viv.version.api'
@@ -37,8 +39,8 @@ const { t } = useI18n()
 const { can } = usePermission()
 const queryClient = useQueryClient()
 
-const keyword = shallowRef('')
 const pagination = shallowRef<PaginationState>({ pageIndex: 0, pageSize: 10 })
+const { keywordInput, keyword, search, reset } = useListSearch(pagination)
 const dialogOpen = shallowRef(false)
 const grantApps = shallowRef<GrantApp[]>([])
 
@@ -153,10 +155,6 @@ const saveMutation = useMutation({
   onError: toastError,
 })
 
-watch(keyword, () => {
-  pagination.value = { ...pagination.value, pageIndex: 0 }
-})
-
 const columns = computed<DataTableColumnDef<VersionListItem>[]>(() => [
   { accessorKey: 'name', header: t('sellVersion.columns.name') },
   { accessorKey: 'code', header: t('sellVersion.columns.code') },
@@ -187,8 +185,13 @@ const columns = computed<DataTableColumnDef<VersionListItem>[]>(() => [
     sticky
   >
     <div class="space-y-4">
-      <div class="flex items-center gap-2">
-        <Input v-model="keyword" :placeholder="t('sellVersion.search')" class="max-w-sm" />
+      <div class="flex items-center justify-between gap-2">
+        <ListSearchBar
+          v-model="keywordInput"
+          :placeholder="t('sellVersion.search')"
+          @search="search"
+          @reset="reset"
+        />
         <Button v-if="can('version:add')" @click="openCreate">
           {{ t('sellVersion.create') }}
         </Button>
