@@ -355,6 +355,51 @@
       "phoneNumberRequired": "Phone number is required."
     }
   },
+  "staff": {
+    "title": "Staff",
+    "description": "Manage platform accounts, roles, and grants.",
+    "tabs": {
+      "staff": "Staff",
+      "roles": "Roles"
+    },
+    "searchStaff": "Search by name, nickname, or phone",
+    "searchRole": "Search by role name or code",
+    "createStaff": "New staff",
+    "createRole": "New role",
+    "assignRoles": "Assign roles",
+    "assignGrants": "Edit grants",
+    "superAdmin": "Super admin",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "columns": {
+      "name": "Username",
+      "nickName": "Nickname",
+      "phone": "Phone",
+      "roles": "Roles",
+      "status": "Status",
+      "roleName": "Role name",
+      "roleCode": "Role code",
+      "appCount": "Apps",
+      "remark": "Remark"
+    },
+    "form": {
+      "name": "Username",
+      "nickName": "Nickname",
+      "phone": "Phone",
+      "password": "Password",
+      "passwordHint": "Required when creating; leave blank to keep the current password",
+      "status": "Status",
+      "roleName": "Role name",
+      "roleCode": "Role code",
+      "remark": "Remark"
+    },
+    "emptyRoles": "No roles yet",
+    "saveSuccess": "Saved"
+  },
+  "placeholder": {
+    "title": "Page not wired yet",
+    "description": "This phase covers login, menus, staff, and roles. This menu will be connected later."
+  },
   "apps": {
     "title": "Apps",
     "description": "Connect and manage third-party integrations for your workspace.",
@@ -570,7 +615,11 @@
     "agreementAnd": "and",
     "signIn": {
       "title": "Sign In",
-      "description": "Enter your email and password below to log into your account.",
+      "description": "Enter your phone number and password below to log into your account.",
+      "username": "Phone",
+      "usernamePlaceholder": "Please enter your phone number",
+      "usernameRequired": "Please enter your phone number.",
+      "passwordRequired": "Please enter your password.",
       "noAccount": "Don't have an account?",
       "agreementPrefix": "By clicking login, you agree to our"
     },

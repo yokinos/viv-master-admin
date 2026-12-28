@@ -56,7 +56,7 @@ const form = useForm({
             {{ t('auth.signUp.hasAccount') }}
             <Button
               variant="link" class="px-0 text-muted-foreground"
-              @click="$router.push('/auth/sign-in')"
+              @click="$router.push('/auth/sign-in-2')"
             >
               {{ t('auth.signIn.title') }}
             </Button>

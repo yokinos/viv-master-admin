@@ -5,6 +5,8 @@ import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { createApp } from 'vue'
 
+import { AUTH_STORAGE_KEY } from '@/utils/auth-storage'
+
 import { useAuthStore } from '../auth'
 import { resolveUserMenuPosition, useSidebarConfigStore } from '../sidebar-config'
 import { useThemeStore } from '../theme'
@@ -20,9 +22,13 @@ describe('stores', () => {
 
     expect(authStore.isLogin).toBe(false)
 
-    authStore.isLogin = true
+    authStore.setSession({ accessToken: 'access-token', refreshToken: 'refresh-token', userId: '1' })
 
     expect(authStore.isLogin).toBe(true)
+
+    authStore.clearSession()
+
+    expect(authStore.isLogin).toBe(false)
   })
 
   it('updates theme preferences', () => {
@@ -87,5 +93,26 @@ describe('stores', () => {
     const sidebarConfigStore = useSidebarConfigStore()
 
     expect(sidebarConfigStore.userMenuPosition).toBe(expected)
+  })
+
+  it('persists the auth session and restores it for a new store instance', () => {
+    const authStore = useAuthStore()
+
+    authStore.setSession({ accessToken: 'access-token', refreshToken: 'refresh-token', userId: '7', name: 'Admin' }, 'admin')
+
+    expect(localStorage.getItem(AUTH_STORAGE_KEY)).toContain('"accessToken":"access-token"')
+
+    setActivePinia(createPinia())
+    const restored = useAuthStore()
+
+    expect(restored.isLogin).toBe(true)
+    expect(restored.userId).toBe('7')
+    expect(restored.userName).toBe('admin')
+    expect(restored.name).toBe('Admin')
+
+    restored.clearSession()
+
+    expect(restored.isLogin).toBe(false)
+    expect(localStorage.getItem(AUTH_STORAGE_KEY)).toBeNull()
   })
 })

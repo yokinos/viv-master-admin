@@ -3,7 +3,6 @@ import { useCookies } from '@vueuse/integrations/useCookies'
 import { storeToRefs } from 'pinia'
 import { RouterView } from 'vue-router'
 
-import { sidebarData } from '@/components/app-sidebar/data/sidebar-data'
 import AppSidebar from '@/components/app-sidebar/index.vue'
 import CommandMenuPanel from '@/components/command-menu-panel/index.vue'
 import ThemePopover from '@/components/custom-theme/theme-popover.vue'
@@ -13,6 +12,7 @@ import { Separator } from '@/components/ui/separator'
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
 import { SIDEBAR_COOKIE_NAME } from '@/components/ui/sidebar/utils'
 import UserMenu from '@/components/user-menu.vue'
+import { useAdminNav } from '@/composables/use-admin-nav'
 import { cn } from '@/lib/utils'
 import { useSidebarConfigStore } from '@/stores/sidebar-config'
 import { useThemeStore } from '@/stores/theme'
@@ -21,6 +21,7 @@ const defaultOpen = useCookies([SIDEBAR_COOKIE_NAME])
 const themeStore = useThemeStore()
 const { contentLayout } = storeToRefs(themeStore)
 const { asideVariant, userMenuPosition } = storeToRefs(useSidebarConfigStore())
+const { user } = useAdminNav()
 </script>
 
 <template>
@@ -41,7 +42,7 @@ const { asideVariant, userMenuPosition } = storeToRefs(useSidebarConfigStore())
           <ThemePopover />
           <UserMenu
             v-if="userMenuPosition === 'header'"
-            :user="sidebarData.user"
+            :user="user"
           />
         </div>
       </header>

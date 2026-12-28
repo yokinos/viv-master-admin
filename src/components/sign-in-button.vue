@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button'
 </script>
 
 <template>
-  <Button as="a" href="/auth/sign-in">
+  <Button as="a" href="/auth/sign-in-2">
     {{ $t('login') }}
   </Button>
 </template>

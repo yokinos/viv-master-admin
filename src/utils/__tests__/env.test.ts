@@ -187,6 +187,7 @@ describe('env module', () => {
       VITE_SERVER_API_URL: 'https://api.example.com',
       VITE_SERVER_API_PREFIX: '/v1',
       VITE_SERVER_API_TIMEOUT: 9000,
+      VITE_APP_KEY: 'viv-rootadmin-app',
     })
   })
 })

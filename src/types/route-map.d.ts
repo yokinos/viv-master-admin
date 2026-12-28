@@ -45,6 +45,13 @@ declare module 'vue-router/auto-routes' {
       { path: ParamValue<false> },
       | never
     >,
+    '/app/list/': RouteRecordInfo<
+      '/app/list/',
+      '/app/list',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/apps/': RouteRecordInfo<
       '/apps/',
       '/apps',
@@ -198,6 +205,34 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/system/': RouteRecordInfo<
+      '/system/',
+      '/system',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/system/org/': RouteRecordInfo<
+      '/system/org/',
+      '/system/org',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/system/staff/': RouteRecordInfo<
+      '/system/staff/',
+      '/system/staff',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/system/version/': RouteRecordInfo<
+      '/system/version/',
+      '/system/version',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/tasks/': RouteRecordInfo<
       '/tasks/',
       '/tasks',
@@ -240,6 +275,14 @@ declare module 'vue-router/auto-routes' {
         | never
       pathParamNames:
         | 'path'
+    }
+    'src/pages/app/list/index.vue': {
+      routes:
+        | '/app/list/'
+      views:
+        | never
+      pathParamNames:
+        | never
     }
     'src/pages/apps/index.vue': {
       routes:
@@ -412,6 +455,38 @@ declare module 'vue-router/auto-routes' {
     'src/pages/settings/notifications.vue': {
       routes:
         | '/settings/notifications'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/system/index.vue': {
+      routes:
+        | '/system/'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/system/org/index.vue': {
+      routes:
+        | '/system/org/'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/system/staff/index.vue': {
+      routes:
+        | '/system/staff/'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/system/version/index.vue': {
+      routes:
+        | '/system/version/'
       views:
         | never
       pathParamNames:

@@ -32,6 +32,14 @@ export default defineConfig({
     },
     dedupe: ['vue'],
   },
+  server: {
+    proxy: {
+      '/apex': {
+        target: 'http://localhost:5262',
+        changeOrigin: true,
+      },
+    },
+  },
 
   test: {
     coverage: {

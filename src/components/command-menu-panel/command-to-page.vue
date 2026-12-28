@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { ExternalLinkIcon } from '@lucide/vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
 import { CommandGroup, CommandItem } from '@/components/ui/command'
-import { navData, otherPages } from '@/constants/sidebar-data'
+import { useAdminNav } from '@/composables/use-admin-nav'
 import { isExternalUrl } from '@/utils/is-external-url'
 
 import type { NavGroup, NavItem } from '../app-sidebar/types'
@@ -32,7 +33,8 @@ function getFlatNavItems(navData: NavGroup[]): NavItem[] {
   return flatItems
 }
 
-const commands = getFlatNavItems([...navData, ...otherPages])
+const { navMain } = useAdminNav()
+const commands = computed(() => getFlatNavItems(navMain.value))
 
 function translateTitle(title: string) {
   return te(title) ? t(title) : title

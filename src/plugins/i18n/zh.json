@@ -355,6 +355,51 @@
       "phoneNumberRequired": "请输入手机号。"
     }
   },
+  "staff": {
+    "title": "员工管理",
+    "description": "维护运营平台账号、角色和授权。",
+    "tabs": {
+      "staff": "员工",
+      "roles": "角色"
+    },
+    "searchStaff": "按登录名、昵称或手机号搜索",
+    "searchRole": "按角色名称或编码搜索",
+    "createStaff": "新建员工",
+    "createRole": "新建角色",
+    "assignRoles": "分配角色",
+    "assignGrants": "配置权限",
+    "superAdmin": "超级管理员",
+    "enabled": "启用",
+    "disabled": "停用",
+    "columns": {
+      "name": "登录名",
+      "nickName": "昵称",
+      "phone": "手机号",
+      "roles": "角色",
+      "status": "状态",
+      "roleName": "角色名称",
+      "roleCode": "角色编码",
+      "appCount": "已绑应用",
+      "remark": "备注"
+    },
+    "form": {
+      "name": "登录名",
+      "nickName": "昵称",
+      "phone": "手机号",
+      "password": "口令",
+      "passwordHint": "新增必填，编辑时留空表示不改",
+      "status": "状态",
+      "roleName": "角色名称",
+      "roleCode": "角色编码",
+      "remark": "备注"
+    },
+    "emptyRoles": "暂无角色",
+    "saveSuccess": "已保存"
+  },
+  "placeholder": {
+    "title": "页面尚未接入",
+    "description": "这一期先完成登录、菜单和员工角色。该菜单对应的业务页会在后续接入。"
+  },
   "apps": {
     "title": "应用集成",
     "description": "连接并管理工作区的第三方应用集成。",
@@ -570,7 +615,11 @@
     "agreementAnd": "和",
     "signIn": {
       "title": "登录",
-      "description": "请输入你的邮箱和密码以登录账户。",
+      "description": "请输入手机号和密码以登录账户。",
+      "username": "手机号",
+      "usernamePlaceholder": "请输入手机号码",
+      "usernameRequired": "请输入手机号。",
+      "passwordRequired": "请输入密码。",
       "noAccount": "还没有账号？",
       "agreementPrefix": "点击登录即表示你同意我们的"
     },

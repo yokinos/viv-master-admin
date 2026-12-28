@@ -2,9 +2,15 @@
 import { useRouter } from 'vue-router'
 
 import Loading from '@/components/loading.vue'
+import { useAdminNav } from '@/composables/use-admin-nav'
+import { HOME_PATH } from '@/constants/app'
+import { ensureLoginData } from '@/services/session'
 
 const router = useRouter()
-router.push({ name: '/dashboard/' })
+const { homePath } = useAdminNav()
+
+await ensureLoginData()
+await router.replace(homePath.value || HOME_PATH)
 </script>
 
 <template>
