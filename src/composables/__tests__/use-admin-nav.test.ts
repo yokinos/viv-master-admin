@@ -24,8 +24,17 @@ describe('useAdminNav', () => {
     })
 
     const nav = useAdminNav()
-    expect(nav.homePath.value).toBe('/system/staff')
+    expect(nav.homePath.value).toBe('/dashboard')
     expect(nav.user.value.name).toBe('超管')
-    expect(nav.navMain.value[0]?.items[0]).toMatchObject({ title: '系统设置' })
+    expect(nav.navMain.value[0]?.items[0]).toMatchObject({ title: 'nav.dashboard', url: '/dashboard' })
+    expect(nav.navMain.value[0]?.items[1]).toMatchObject({ title: '系统设置' })
+  })
+
+  it('still shows the dashboard when login routes are empty', () => {
+    const nav = useAdminNav()
+    expect(nav.homePath.value).toBe('/dashboard')
+    expect(nav.navMain.value[0]?.items).toEqual([
+      expect.objectContaining({ title: 'nav.dashboard', url: '/dashboard' }),
+    ])
   })
 })

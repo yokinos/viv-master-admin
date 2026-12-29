@@ -9,6 +9,7 @@ import { toast } from 'vue-sonner'
 import type { DataTableColumnDef } from '@/components/data-table'
 import type { AppNoticeListItem } from '@/services/api/viv.app-content.api'
 
+import AdminDeleteConfirm from '@/components/admin-delete-confirm.vue'
 import { DataTable } from '@/components/data-table'
 import ListSearchBar from '@/components/list-search-bar.vue'
 import { Button } from '@/components/ui/button'
@@ -26,6 +27,8 @@ const pagination = shallowRef<PaginationState>({ pageIndex: 0, pageSize: 10 })
 const { keywordInput, keyword, search, reset } = useListSearch(pagination)
 const formOpen = shallowRef(false)
 const editing = shallowRef<AppNoticeListItem | null>(null)
+const deleteOpen = shallowRef(false)
+const deleting = shallowRef<AppNoticeListItem | null>(null)
 
 const noticeQuery = useQuery({
   queryKey: computed(() => ['app-notice-page', props.appId, pagination.value, keyword.value]),
@@ -58,7 +61,16 @@ function openEdit(row: AppNoticeListItem) {
   formOpen.value = true
 }
 
-async function removeNotice(row: AppNoticeListItem) {
+function askRemoveNotice(row: AppNoticeListItem) {
+  deleting.value = row
+  deleteOpen.value = true
+}
+
+async function removeNotice() {
+  const row = deleting.value
+  if (!row)
+    return
+  deleting.value = null
   try {
     await deleteNoticeApi({ clientAppId: props.appId, id: row.id })
     toast.success(t('admin.deleteSuccess'))
@@ -86,7 +98,7 @@ const columns = computed<DataTableColumnDef<AppNoticeListItem>[]>(() => [
     header: t('common.actions'),
     cell: ({ row }) => h('div', { class: 'flex gap-2' }, [
       h(Button, { size: 'sm', variant: 'outline', onClick: () => openEdit(row.original) }, () => t('common.edit')),
-      h(Button, { size: 'sm', variant: 'outline', onClick: () => removeNotice(row.original) }, () => t('common.delete')),
+      h(Button, { size: 'sm', variant: 'outline', onClick: () => askRemoveNotice(row.original) }, () => t('common.delete')),
     ]),
   },
 ])
@@ -123,4 +135,5 @@ const columns = computed<DataTableColumnDef<AppNoticeListItem>[]>(() => [
     :notice="editing"
     @saved="refresh"
   />
+  <AdminDeleteConfirm v-model:open="deleteOpen" @confirm="removeNotice" />
 </template>

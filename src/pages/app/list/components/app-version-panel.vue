@@ -9,6 +9,7 @@ import { toast } from 'vue-sonner'
 import type { DataTableColumnDef } from '@/components/data-table'
 import type { AppVersionListItem } from '@/services/api/viv.app.api'
 
+import AdminDeleteConfirm from '@/components/admin-delete-confirm.vue'
 import { DataTable } from '@/components/data-table'
 import ListSearchBar from '@/components/list-search-bar.vue'
 import { Button } from '@/components/ui/button'
@@ -26,6 +27,8 @@ const pagination = shallowRef<PaginationState>({ pageIndex: 0, pageSize: 10 })
 const { keywordInput, keyword, search, reset } = useListSearch(pagination)
 const formOpen = shallowRef(false)
 const editing = shallowRef<AppVersionListItem | null>(null)
+const deleteOpen = shallowRef(false)
+const deleting = shallowRef<AppVersionListItem | null>(null)
 
 const versionQuery = useQuery({
   queryKey: computed(() => ['app-version-page', props.appId, pagination.value, keyword.value]),
@@ -58,7 +61,16 @@ function openEdit(row: AppVersionListItem) {
   formOpen.value = true
 }
 
-async function removeVersion(row: AppVersionListItem) {
+function askRemoveVersion(row: AppVersionListItem) {
+  deleting.value = row
+  deleteOpen.value = true
+}
+
+async function removeVersion() {
+  const row = deleting.value
+  if (!row)
+    return
+  deleting.value = null
   try {
     await deleteAppVersionApi({ clientAppId: props.appId, id: row.id })
     toast.success(t('admin.deleteSuccess'))
@@ -87,7 +99,7 @@ const columns = computed<DataTableColumnDef<AppVersionListItem>[]>(() => [
     header: t('common.actions'),
     cell: ({ row }) => h('div', { class: 'flex gap-2' }, [
       h(Button, { size: 'sm', variant: 'outline', onClick: () => openEdit(row.original) }, () => t('common.edit')),
-      h(Button, { size: 'sm', variant: 'outline', onClick: () => removeVersion(row.original) }, () => t('common.delete')),
+      h(Button, { size: 'sm', variant: 'outline', onClick: () => askRemoveVersion(row.original) }, () => t('common.delete')),
     ]),
   },
 ])
@@ -124,4 +136,5 @@ const columns = computed<DataTableColumnDef<AppVersionListItem>[]>(() => [
     :version="editing"
     @saved="refresh"
   />
+  <AdminDeleteConfirm v-model:open="deleteOpen" @confirm="removeVersion" />
 </template>

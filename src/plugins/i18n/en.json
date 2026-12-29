@@ -468,7 +468,12 @@
       "createAction": "New action",
       "actionName": "Action name",
       "actionCode": "Action code",
-      "hasChildren": "Delete child menus first"
+      "hasChildren": "Delete child menus first",
+      "hidden": "Hidden",
+      "emptySubPages": "No sub pages yet",
+      "emptyActions": "No actions yet",
+      "subPagesHint": "Manage sub pages under this menu",
+      "actionsHint": "Manage action permissions under this menu"
     },
     "version": {
       "search": "Version",
@@ -807,6 +812,7 @@
       "usernamePlaceholder": "Please enter your phone number",
       "usernameRequired": "Please enter your phone number.",
       "passwordRequired": "Please enter your password.",
+      "rememberPassword": "Remember password",
       "noAccount": "Don't have an account?",
       "agreementPrefix": "By clicking login, you agree to our"
     },

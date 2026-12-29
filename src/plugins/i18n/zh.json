@@ -468,7 +468,12 @@
       "createAction": "新建动作",
       "actionName": "动作名称",
       "actionCode": "动作编码",
-      "hasChildren": "请先删除下级菜单"
+      "hasChildren": "请先删除下级菜单",
+      "hidden": "隐藏",
+      "emptySubPages": "还没有子页面",
+      "emptyActions": "还没有动作",
+      "subPagesHint": "维护这个页面下的子页面",
+      "actionsHint": "维护这个页面下的动作权限"
     },
     "version": {
       "search": "版本号",
@@ -807,6 +812,7 @@
       "usernamePlaceholder": "请输入手机号码",
       "usernameRequired": "请输入手机号。",
       "passwordRequired": "请输入密码。",
+      "rememberPassword": "记住密码",
       "noAccount": "还没有账号？",
       "agreementPrefix": "点击登录即表示你同意我们的"
     },

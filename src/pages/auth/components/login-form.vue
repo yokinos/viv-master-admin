@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Spinner } from '@/components/ui/spinner'
 import { useAuth } from '@/composables/use-auth'
+import { clearRememberedLogin, readRememberedLogin, writeRememberedLogin } from '@/utils/remember-login'
 
 import PrivacyPolicyButton from './privacy-policy-button.vue'
 import TermsOfServiceButton from './terms-of-service-button.vue'
@@ -18,9 +20,24 @@ const { login, loading, errorMessage } = useAuth()
 
 const userName = ref('')
 const password = ref('')
+const rememberPassword = ref(false)
 const validationError = ref('')
 
 const displayError = computed(() => validationError.value || errorMessage.value)
+
+onMounted(() => {
+  const remembered = readRememberedLogin()
+  if (!remembered)
+    return
+  userName.value = remembered.userName
+  password.value = remembered.password
+  rememberPassword.value = true
+})
+
+watch(rememberPassword, (remember) => {
+  if (!remember)
+    clearRememberedLogin()
+})
 
 async function handleLogin() {
   validationError.value = ''
@@ -34,7 +51,19 @@ async function handleLogin() {
     return
   }
 
-  await login(userName.value.trim(), password.value)
+  const ok = await login(userName.value.trim(), password.value)
+  if (!ok)
+    return
+
+  if (rememberPassword.value) {
+    writeRememberedLogin({
+      userName: userName.value.trim(),
+      password: password.value,
+    })
+  }
+  else {
+    clearRememberedLogin()
+  }
 }
 
 function handleEnter(event: KeyboardEvent) {
@@ -88,6 +117,15 @@ function handleEnter(event: KeyboardEvent) {
             placeholder="*********"
           />
         </div>
+
+        <label class="flex items-center gap-2 text-sm">
+          <Checkbox
+            id="remember-password"
+            :model-value="rememberPassword"
+            @update:model-value="rememberPassword = Boolean($event)"
+          />
+          {{ t('auth.signIn.rememberPassword') }}
+        </label>
 
         <p v-if="displayError" class="text-sm text-destructive" role="alert">
           {{ displayError }}

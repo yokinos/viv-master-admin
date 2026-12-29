@@ -9,6 +9,7 @@ import { toast } from 'vue-sonner'
 import type { DataTableColumnDef } from '@/components/data-table'
 import type { OrgAppCeiling, OrgListItem, OrgSellRightItem } from '@/services/api/viv.org.api'
 
+import AdminDeleteConfirm from '@/components/admin-delete-confirm.vue'
 import { DataTable } from '@/components/data-table'
 import { BasicPage } from '@/components/global-layout'
 import ListSearchBar from '@/components/list-search-bar.vue'
@@ -41,6 +42,8 @@ const dialogOpen = shallowRef(false)
 const ceilingDialogOpen = shallowRef(false)
 const sellDialogOpen = shallowRef(false)
 const editingOrgId = shallowRef<string | number | null>(null)
+const deleteOpen = shallowRef(false)
+const deletingOrg = shallowRef<OrgListItem | null>(null)
 const ceilingApps = shallowRef<OrgAppCeiling[]>([])
 const sellVersions = shallowRef<OrgSellRightItem[]>([])
 
@@ -120,7 +123,16 @@ const saveMutation = useMutation({
   onError: toastError,
 })
 
-async function removeOrg(row: OrgListItem) {
+function askRemoveOrg(row: OrgListItem) {
+  deletingOrg.value = row
+  deleteOpen.value = true
+}
+
+async function removeOrg() {
+  const row = deletingOrg.value
+  if (!row)
+    return
+  deletingOrg.value = null
   try {
     await deleteOrgApi(row.id)
     toast.success(t('admin.deleteSuccess'))
@@ -214,7 +226,7 @@ const columns = computed<DataTableColumnDef<OrgListItem>[]>(() => [
         ? h(Button, { size: 'sm', variant: 'outline', onClick: () => openSellRights(row.original) }, () => t('org.sellRights'))
         : null,
       can('org:delete')
-        ? h(Button, { size: 'sm', variant: 'outline', onClick: () => removeOrg(row.original) }, () => t('common.delete'))
+        ? h(Button, { size: 'sm', variant: 'outline', onClick: () => askRemoveOrg(row.original) }, () => t('common.delete'))
         : null,
     ]),
   },
@@ -404,4 +416,6 @@ const columns = computed<DataTableColumnDef<OrgListItem>[]>(() => [
       </ModalFooter>
     </ModalContent>
   </Modal>
+
+  <AdminDeleteConfirm v-model:open="deleteOpen" @confirm="removeOrg" />
 </template>
